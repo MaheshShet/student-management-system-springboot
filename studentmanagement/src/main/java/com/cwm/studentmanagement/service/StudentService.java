@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.data.domain.Page;
 
+import com.cwm.studentmanagement.dto.EnrollmentSummaryDTO;
 import com.cwm.studentmanagement.dto.StudentDTO;
 
 /*
@@ -26,4 +27,5 @@ public interface StudentService {
 	StudentDTO updateStudent(Long id, StudentDTO studentDTO);
 	
 	List<StudentDTO> getAllStudents();
+
 }

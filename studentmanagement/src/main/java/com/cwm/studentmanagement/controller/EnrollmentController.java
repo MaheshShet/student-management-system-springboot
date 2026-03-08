@@ -2,16 +2,21 @@ package com.cwm.studentmanagement.controller;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.cwm.studentmanagement.dto.EnrollmentDTO;
+import com.cwm.studentmanagement.dto.EnrollmentSummaryDTO;
+import com.cwm.studentmanagement.dto.StudentDTO;
 import com.cwm.studentmanagement.service.CourseService;
 import com.cwm.studentmanagement.service.EnrollmentService;
 import com.cwm.studentmanagement.service.StudentService;
@@ -53,10 +58,18 @@ public class EnrollmentController {
 	
 	
 	@GetMapping("/enrollmentList")
-	public String enrollmentList(Model model) {
-		log.info("Get /enrollments/showEnroll - showing enrollment page.");
-	
-		return "enroll-students";
+	public String enrollmentList(@RequestParam(defaultValue = "0") int page,
+			@RequestParam(defaultValue = "3") int size,
+			Model model,
+			@RequestParam(value="message", required = false) String message) 
+	{
+		log.info("Get /enrollmentList - showing enrolled student list page");
+		
+		Page<EnrollmentSummaryDTO> students = enrollmentService.getEnrolledStudents(page, size);
+		model.addAttribute("students", students);
+		model.addAttribute("message", message);
+		
+		return "enrolled-students";
 	}
 	
 	
@@ -79,10 +92,20 @@ public class EnrollmentController {
 		
 		log.info("Post /enrollments/enrollCourse - Enrollment successfully.");
 		
-		return "enroll-course";
+		return "redirect:/enrollments/enrollmentList";
 	
 	}
 	
+	@GetMapping("/getStudentEnrollmentDetails/{id}")
+	public String getStudentEnrollmentDetails(@PathVariable Long id, Model model) {
+		
+		EnrollmentSummaryDTO enrollmentSummaryDTO 
+					= enrollmentService.findEnrolledStudentCourseDetails(id);
+		
+		model.addAttribute("enrollmentSummaryDTO", enrollmentSummaryDTO);
+		return "enrollment-details";
+		
+	}
 	
 	
 	
