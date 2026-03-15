@@ -52,7 +52,7 @@
                                         <td data-label="Courses Count" th:text="${student.courseCount}"></td>
                                         <td data-label="Total Fee" th:text="${student.totalFee}"></td>
                                         <td data-label="Actions">
-                                            <a th:href="@{/enrollments/getStudentEnrollmentDetails/{id}(id=${student.studentId})}" class="btn btn-sm btn-info text-white" title="View"><i class="bi bi-eye"></i></a>
+                                            <a th:href="@{/enrollments/getStudentEnrollmentDetails/{id}(id=${student.studentId}, source='enrollments')}" class="btn btn-sm btn-info text-white" title="View"><i class="bi bi-eye"></i></a>
                                         </td>
                                     </tr>
                                 </tbody>

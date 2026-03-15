@@ -97,12 +97,15 @@ public class EnrollmentController {
 	}
 	
 	@GetMapping("/getStudentEnrollmentDetails/{id}")
-	public String getStudentEnrollmentDetails(@PathVariable Long id, Model model) {
+	public String getStudentEnrollmentDetails(@PathVariable Long id, Model model,
+			@RequestParam(defaultValue = "enrollments") String source) {
 		
 		EnrollmentSummaryDTO enrollmentSummaryDTO 
 					= enrollmentService.findEnrolledStudentCourseDetails(id);
 		
 		model.addAttribute("enrollmentSummaryDTO", enrollmentSummaryDTO);
+		model.addAttribute("source", source);
+		
 		return "enrollment-details";
 		
 	}

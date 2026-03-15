@@ -15,7 +15,7 @@
                 <i class="bi bi-mortarboard-fill me-2"></i> SMS Admin
             </div>
             <div class="list-group list-group-flush">
-                <a href="dashboard.html" class="sidebar-link">
+                <a th:href="@{/dashboard}" class="sidebar-link">
                     <i class="bi bi-speedometer2"></i> Dashboard
                 </a>
                 <a th:href="@{/course/list}" class="sidebar-link active">
@@ -30,9 +30,14 @@
                 <a th:href="@{/enrollments/showEnroll}" class="sidebar-link">
                     <i class="bi bi-check2-square"></i> Enroll to Course
                 </a>
-                <a href="login.html" class="sidebar-link mt-auto border-top border-secondary">
-                    <i class="bi bi-box-arrow-right"></i> Logout
-                </a>
+               <form method="post" th:action="@{/logout}" class="sidebar-link mt-auto border-top border-secondary d-flex align-items-center">
+				    <input type="hidden"
+				           th:name="${_csrf.parameterName}"
+				           th:value="${_csrf.token}" />
+				    <button type="submit" class="btn btn-link text-decoration-none d-flex align-items-center w-100 p-0">
+				        <i class="bi bi-box-arrow-right me-2"></i> Logout
+				    </button>
+				</form>
             </div>
         </div>
         
@@ -41,7 +46,7 @@
                     <button class="btn btn-outline-secondary" id="sidebarToggle"><i class="bi bi-list"></i></button>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent"><span class="navbar-toggler-icon"></span></button>
-                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <!-- <div class="collapse navbar-collapse" id="navbarSupportedContent">
                         <ul class="navbar-nav ms-auto mt-2 mt-lg-0">
                             <li class="nav-item dropdown">
                                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
@@ -54,7 +59,7 @@
                                 </div>
                             </li>
                         </ul>
-                    </div>
+                    </div> -->
                 </div>
             </nav>
             
